@@ -11,6 +11,7 @@ from unittest import mock
 
 import package_release
 import verify_paper
+from build_integrity import build_input_paths
 
 
 def digest(path):
@@ -32,7 +33,12 @@ class ReleaseIntegrityTests(unittest.TestCase):
                        "generated/real_accuracy.tex", "CLAIM_EVIDENCE_MATRIX.csv")
         for name in (*self.sources, *self.assets, "main.pdf"):
             (self.paper / name).write_bytes(f"synthetic fixture: {name}\n".encode())
+        self.inputs = build_input_paths(self.paper)
+        for name, path in self.inputs.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(f"synthetic evidence input: {name}\n")
         build = {"status": "PASS_PAPER_ASSET_BUILD",
+                 "inputs": {name: digest(path) for name, path in self.inputs.items()},
                  "outputs": {name: digest(self.paper / name) for name in self.assets}}
         (self.paper / "BUILD_RECEIPT.json").write_text(json.dumps(build))
         self.visual_receipt = self.root / "visual-review.json"
@@ -119,7 +125,8 @@ class ReleaseIntegrityTests(unittest.TestCase):
         for name in files:
             path = self.root / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text("synthetic fixture\n")
+            if not path.exists():
+                path.write_text("synthetic fixture\n")
         with mock.patch.multiple(package_release, ROOT=self.root, RUN=self.root / "results",
                                  E6=self.root / "e6_gpu_r2", E7=self.root / "e7_gpu_r1"):
             manifest = package_release.package()
@@ -161,6 +168,41 @@ class ReleaseIntegrityTests(unittest.TestCase):
         del self.verification["sources"]["main.tex"]
         self.write_verification()
         self.assert_packaging_rejected_without_output()
+
+    def assert_verification_and_packaging_reject_inputs(self, message):
+        before = (self.paper / "PAPER_VERIFICATION.json").read_bytes()
+        with self.assertRaisesRegex(ValueError, message):
+            verify_paper.verify()
+        self.assertEqual((self.paper / "PAPER_VERIFICATION.json").read_bytes(), before)
+        with self.assertRaisesRegex(ValueError, message):
+            package_release.package()
+        self.assertFalse((self.root / "output").exists())
+
+    def test_changed_build_inputs_are_rejected_by_verifier_and_packager(self):
+        for name, path in self.inputs.items():
+            with self.subTest(input=name):
+                original = path.read_bytes()
+                path.write_bytes(original + b"changed after build")
+                self.assert_verification_and_packaging_reject_inputs(f"input changed.*{name}")
+                path.write_bytes(original)
+
+    def test_missing_build_input_hash_is_rejected_by_verifier_and_packager(self):
+        path = self.paper / "BUILD_RECEIPT.json"
+        build = json.loads(path.read_text())
+        del build["inputs"]["e6_retained_verification"]
+        path.write_text(json.dumps(build))
+        self.verification["sources"]["BUILD_RECEIPT.json"] = digest(path)
+        self.write_verification()
+        self.assert_verification_and_packaging_reject_inputs("input hash set")
+
+    def test_unexpected_build_input_hash_is_rejected_by_verifier_and_packager(self):
+        path = self.paper / "BUILD_RECEIPT.json"
+        build = json.loads(path.read_text())
+        build["inputs"]["unexpected"] = "0" * 64
+        path.write_text(json.dumps(build))
+        self.verification["sources"]["BUILD_RECEIPT.json"] = digest(path)
+        self.write_verification()
+        self.assert_verification_and_packaging_reject_inputs("input hash set")
 
     def test_missing_asset_hash_is_rejected(self):
         path = self.paper / "BUILD_RECEIPT.json"

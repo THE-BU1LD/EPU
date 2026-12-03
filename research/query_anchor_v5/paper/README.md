@@ -32,7 +32,10 @@ containing `status` equal to `PASS_VISUAL_REVIEW`, the reviewed file's exact
 `pdf_sha256`, the actual `reviewer`, and `reviewed_at` timestamp. Without that
 receipt the automated result explicitly records that no visual review was
 performed. `package_release.py` requires the matching review receipt and rejects
-PDF, source, or generated-asset changes made after verification.
+PDF, source, or generated-asset changes made after verification. Both checks also
+require the complete six-input set in `BUILD_RECEIPT.json` and compare its hashes
+with the current manifest, aggregate, hypotheses, audit and E6/E7 verification
+receipts. Changed evidence cannot be paired with an unchanged reviewed PDF.
 
 After changing the generator or manuscript, rebuild assets, compile the PDF,
 render and review that PDF, run the verifier with its actual review receipt,

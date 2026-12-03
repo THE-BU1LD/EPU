@@ -7,6 +7,8 @@ from pathlib import Path
 import shutil
 import tarfile
 
+from build_integrity import require_current_build_inputs
+
 
 PAPER = Path(__file__).resolve().parent
 ROOT = PAPER.parents[1] if PAPER.parent.name == "epu_research_system" else PAPER.parent
@@ -46,6 +48,7 @@ def require_current_verification():
     receipt = json.loads((PAPER / "BUILD_RECEIPT.json").read_text())
     if receipt.get("status") != "PASS_PAPER_ASSET_BUILD":
         raise ValueError("paper asset build has not passed")
+    require_current_build_inputs(PAPER, receipt)
     outputs = receipt.get("outputs", {})
     expected_outputs = {"generated/v5_results.tex", "generated/v5_hypotheses.tex",
                         "generated/v5_accuracy.pdf", "generated/real_hypotheses.tex",

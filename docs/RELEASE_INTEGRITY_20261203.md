@@ -10,8 +10,11 @@ checking whether the PDF, declared sources, or generated assets had since change
 The verifier now records that visual review was not performed unless supplied
 with an explicit reviewer, review time, and attestation for the exact PDF hash.
 The packager checks current PDF, complete declared source, and complete generated
-asset identities before creating output. Old unbound visual PASS strings fail
-this gate. The claim matrix's C1 test path now matches its evidence archive member.
+asset identities before creating output. Both verifier and packager validate the
+complete six-input set already declared by the asset builder: manifest, aggregate,
+hypotheses, audit and retained E6/E7 verification receipts. Old unbound visual PASS
+strings fail this gate. The claim matrix's C1 test path now matches its evidence
+archive member.
 
 ## Validation
 
@@ -22,9 +25,10 @@ python3 -B -m unittest discover -s paper -p test_release_integrity.py -v
 python3 -B -m unittest discover -s epu_research_system/tests -p test_v5.py -v
 ```
 
-All **13 release-integrity tests** and **3 existing V5 tests** passed. Coverage
+All **16 release-integrity tests** and **3 existing V5 tests** passed. Coverage
 includes missing/mismatched visual attestations, changed PDF/source/assets,
-incomplete hash sets, rejection before output creation, and a successful complete
+incomplete hash sets, rejection before output creation, changing each declared
+evidence input, missing/extra input keys, and a successful complete
 synthetic package with checked archive contents and manifest hashes. The V5 CI
 workflow now runs the new suite with `pypdf==6.21.4`. AST and whitespace checks pass.
 
@@ -41,6 +45,14 @@ output hashes/sizes and the C1 archive path were checked. The local PDF hash is
 `0759be1e23989cf74195b9d59a058dd8b161d6ff262a51a3abe28c72ddd79927`.
 The source hashes, artifact hashes and detailed scope are recorded in
 `research/RELEASE_INTEGRITY_20261203.json`.
+
+Independent source review reproduced a gap in the first repair: appending a
+newline to the E6 verification receipt still allowed packaging because only
+the builder's outputs were checked. The shared standard-library-only
+`build_integrity.py` now checks all six existing input hashes in both entry
+points. New regressions reject every input mutation and missing/extra input
+sets. The actual reviewed PDF is unchanged; verification and packaging passed
+again with the stronger gate and its original exact-PDF visual attestation.
 
 ## Boundaries
 

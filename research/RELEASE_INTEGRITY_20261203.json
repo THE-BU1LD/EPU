@@ -14,9 +14,17 @@
     "Check complete declared source and generated-asset hash sets before creating release outputs.",
     "Correct C1 archive-relative path and document source-to-archive mapping.",
     "Increase generated figure labels to 7.83 pt at final manuscript scale.",
-    "Run focused release-integrity regressions in the V5 CI workflow."
+    "Run focused release-integrity regressions in the V5 CI workflow.",
+    "Require exact six declared input keys and current input hashes in both verifier and packager using a shared stdlib-only validator."
   ],
   "date": "2026-12-03",
+  "independent_review": {
+    "actual_pipeline_recheck": "Passed with original unchanged reviewed PDF and visual attestation.",
+    "correction": "Exact declared input set and current hashes now enforced by both entrypoints.",
+    "finding": "First repair checked builder outputs but omitted its six declared inputs; stale E6 receipt reproduced with a one-byte newline edit.",
+    "regression_result": "16 tests pass; six per-input mutations and missing/extra sets rejected before verification rewrite or release output.",
+    "reviewer": "ChatGPT /root"
+  },
   "integration_status": "DRAFT_STACKED_REPAIR; no merge",
   "kind": "ENGINEERING_RELEASE_INTEGRITY",
   "limitations": [
@@ -28,12 +36,12 @@
   "local_release_manifest": {
     "artifacts": {
       "output/arxiv/epu-query-anchoring-v5-arxiv-source.tar.gz": {
-        "bytes": 17229,
-        "sha256": "a379841aa5c60594b1d3fda8c7a68b4ce963d02127ba4f33e9bebd29c94a8b62"
+        "bytes": 17325,
+        "sha256": "2b782954968a71b2e66591b15f354a0952a312fb8a3b95d56722e48d137443dc"
       },
       "output/evidence/epu-v5-full-evidence.tar.gz": {
         "bytes": 12736847,
-        "sha256": "a4741d9f47e2182dc2c43d6a6e34ad32b9ba54af478ef6facab9b4257f1aee6f"
+        "sha256": "cfe5fe4881cd1571f2a53a3e67ea2b5a5418f11ed5323df5d6431cd98b571f9e"
       },
       "output/pdf/EPU_Query_Anchoring_V5_2026-10-20.pdf": {
         "bytes": 84111,
@@ -49,22 +57,24 @@
     "Automated verifier fabricated a dated visual-review PASS without inspecting rendered pages.",
     "Packager accepted a PASS string without checking current PDF/source/asset identities.",
     "Claim C1 named a test path absent from the generated evidence archive.",
-    "Visual inspection found figure labels smaller than 4 pt after manuscript scaling."
+    "Visual inspection found figure labels smaller than 4 pt after manuscript scaling.",
+    "Independent review appended a newline to the E6 retained verification receipt and still obtained PASS_RELEASE_PACKAGING under the first repair."
   ],
   "related_pull_request": 13,
   "repository": "THE-BU1LD/EPU",
   "schema_version": 1,
   "source_hashes": {
     "build_assets.py": "1818252c9ea7080a69ed5f3a78822b38dc2eb00a2405f568b5a9b9cb3a888591",
-    "package_release.py": "82f6c16754b50a107a895a8febd64203c358c1645c05d21200e321022f0c0b29",
-    "test_release_integrity.py": "25beb7fc1294268f10e6b94c952fb039ad9112d5563fb395124c8bcd40593aeb",
-    "verify_paper.py": "a2dbeb85d083322b6d3696b72608d53ae3e68b8f71a8c9b0f045582e7b4ff500"
+    "build_integrity.py": "5f9bb4442b33bfd71a9eaaac161b33e673e2b0c5c5a190e9749deb75a72580bd",
+    "package_release.py": "8939acaa77f60f854e234859d485bb2499f3217f88f296c8af98398edf38e060",
+    "test_release_integrity.py": "25a0a6632ceaf0ec1e9608e5e071cee49baf3bcb4ea1c3fca56ecba59572011c",
+    "verify_paper.py": "ac6504e5252faaa8d561209e2672518decbcaa995dca962fa4e41597c2429a62"
   },
   "source_parent": "243762416b83892d43e308f82237c1b77b345423",
   "target_branch": "codex/query-anchor-v5-negative-result-20261020",
   "validation": {
     "actual_asset_build": "passed in isolated copy",
-    "ast_checks": "4 changed Python files passed",
+    "ast_checks": "5 changed/new Python files passed",
     "commands": [
       "python3 -B -m unittest discover -s paper -p test_release_integrity.py -v",
       "python3 -B -m unittest discover -s epu_research_system/tests -p test_v5.py -v"
@@ -72,7 +82,7 @@
     "cwd": "research/query_anchor_v5",
     "existing_v5_tests": 3,
     "local_packaging": "PASS_RELEASE_PACKAGING; all three artifact hashes and sizes checked; C1 test member confirmed",
-    "release_integrity_tests": 13,
+    "release_integrity_tests": 16,
     "source_input_hashes_unchanged": true,
     "tectonic_build": "12 pages, no warnings",
     "visual_review": {

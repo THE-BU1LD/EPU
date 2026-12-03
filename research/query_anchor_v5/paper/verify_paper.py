@@ -8,6 +8,8 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
+from build_integrity import require_current_build_inputs
+
 
 HERE = Path(__file__).resolve().parent
 
@@ -38,6 +40,7 @@ def verify(visual_review_receipt=None):
     receipt = json.loads((HERE / "BUILD_RECEIPT.json").read_text())
     if receipt.get("status") != "PASS_PAPER_ASSET_BUILD":
         raise ValueError("paper asset build has not passed")
+    require_current_build_inputs(HERE, receipt)
     for relative, expected in receipt["outputs"].items():
         if digest(HERE / relative) != expected:
             raise ValueError(f"paper asset changed: {relative}")
