@@ -44,8 +44,10 @@ def build_figure(rows, output):
     graph_left, graph_bottom, graph_width, graph_height = 52, 92, width - 78, height - 142
     doc = canvas.Canvas(str(output), pagesize=(width, height), pageCompression=1)
     doc.setTitle("EPU V5 synthetic accuracy matrix")
-    doc.setFont("Helvetica-Bold", 14); doc.drawCentredString(width / 2, height - 24, "EPU V5 synthetic mechanism matrix")
-    doc.setFont("Helvetica", 8)
+    # The landscape figure is scaled to the manuscript text width. Use sizes
+    # that remain legible there (the original 8 pt labels shrank below 4 pt).
+    doc.setFont("Helvetica-Bold", 24); doc.drawCentredString(width / 2, height - 30, "EPU V5 synthetic mechanism matrix")
+    doc.setFont("Helvetica", 18)
     for tick in range(0, 11, 2):
         y = graph_bottom + graph_height * tick / 10
         doc.setStrokeColor(colors.HexColor("#d5d8dc")); doc.line(graph_left, y, graph_left + graph_width, y)
@@ -54,7 +56,7 @@ def build_figure(rows, output):
     lookup = {(row["family"], row["method"]): row for row in rows}
     for family_index, family in enumerate(families):
         start = graph_left + family_index * group_width
-        doc.setFillColor(colors.HexColor("#17202a")); doc.drawCentredString(start + group_width / 2, graph_bottom - 14, family)
+        doc.setFillColor(colors.HexColor("#17202a")); doc.drawCentredString(start + group_width / 2, graph_bottom - 22, family)
         for method_index, method in enumerate(methods):
             accuracy = lookup[(family, method)]["mean_accuracy"]
             x = start + (method_index + .55) * bar_width
@@ -145,7 +147,7 @@ def build():
     accuracies += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
     (GENERATED / "real_accuracy.tex").write_text("\n".join(accuracies))
     claims = [
-        ["C1", "The V5 recurrence implementation uses lambda=1 for the original rule and lambda=0.1 for anchoring.", "epu_research_system/v5/model.py; tests/test_v5.py", "ENGINEERING_VERIFIED"],
+        ["C1", "The V5 recurrence implementation uses lambda=1 for the original rule and lambda=0.1 for anchoring.", "epu_research_system/v5/model.py; epu_research_system/tests/test_v5.py", "ENGINEERING_VERIFIED"],
         ["C2", "Multi-prototype representation removes the constructed multimodal mean bottleneck.", "runs/epu-synthetic-phase-v5/HYPOTHESES.json:H-V5-REPRESENTATION", "EXPLORATORY_SYNTHETIC_PASS"],
         ["C3", "Anchoring reduces trajectory displacement on the distractor family.", "runs/epu-synthetic-phase-v5/HYPOTHESES.json:H-V5-ANCHOR-STABILITY", "EXPLORATORY_SYNTHETIC_PASS"],
         ["C4", "Anchored recurrence improves accuracy over its direct same-bank control by at least one point.", "runs/epu-synthetic-phase-v5/HYPOTHESES.json:H-V5-RECURRENT-UTILITY", "EXPLORATORY_SYNTHETIC_FAIL"],
