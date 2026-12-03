@@ -18,6 +18,62 @@
     "Require exact six declared input keys and current input hashes in both verifier and packager using a shared stdlib-only validator."
   ],
   "date": "2026-12-03",
+  "final_engineering_review": {
+    "all_local_remote_blob_matches": 166,
+    "deleted_files": 0,
+    "finding": "No blocking defect within declared PDF, source, generated-asset and six-input verification scope. Source review and existing hosted regressions support the bounded engineering integration.",
+    "kind": "independent agent source review; not human scientific peer review",
+    "remaining_boundaries": "Raw evidence archive re-audit, independent scientific reproduction, manuscript approval, main integration and external submission remain separate.",
+    "reviewed_changed_paths": 10,
+    "reviewed_head": "2e5bb653fae5369f6172ad9e524beed5819585d5",
+    "reviewer": "ChatGPT /root/research_fixes",
+    "submitted_reviews_and_threads": "None at final pre-merge check",
+    "unchanged_prior_files": 156
+  },
+  "hosted_verification": {
+    "query_anchor_v5": {
+      "checkout": "f1f8c1fb7afbdd5c2a53ee8afdc272012a2cd30b",
+      "checkout_kind": "GitHub synthetic merge of reviewed head into unchanged PR14 base",
+      "checkout_tree": "240d4fd5f436ff02259c94ec8642cabe0ac4ae53",
+      "conclusion": "success",
+      "evidence_lines": [
+        "2026-12-03T11:11:18.9740756Z HEAD is now at f1f8c1f Merge 2e5bb653fae5369f6172ad9e524beed5819585d5 into 243762416b83892d43e308f82237c1b77b345423",
+        "2026-12-03T11:11:21.2662584Z Ran 3 tests in 1.774s",
+        "2026-12-03T11:11:24.0703178Z Ran 16 tests in 0.068s"
+      ],
+      "existing_v5_tests_passed": 3,
+      "job_id": 144208107918,
+      "log_sha256": "83608f5af520055fccd5d455c74d70072a6429b0c6211e1004a2a91a2ffa3cc0",
+      "nonblocking_workflow_warning": "Existing checkout@v4/setup-python@v5 Node 20 actions run on Node 24; both workflow stages completed successfully.",
+      "python": "3.12.16",
+      "release_integrity_tests_passed": 16,
+      "run_url": "https://github.com/THE-BU1LD/EPU/actions/runs/47093450720",
+      "tree_equals_reviewed_head": true
+    },
+    "recorded_utc_date": "2026-12-03",
+    "reference_smoke": {
+      "actual_icarus_parity": "exact fixed-point match; float error <= 1/256 on the retained eight steps",
+      "checkout": "2e5bb653fae5369f6172ad9e524beed5819585d5",
+      "conclusion": "success",
+      "evidence_lines": [
+        "2026-12-03T11:11:26.7433360Z Ran 48 tests in 0.079s",
+        "2026-12-03T11:11:26.8810420Z verified examples/python_golden_vectors.json against current Python reference (atol=1e-12)",
+        "2026-12-03T11:11:40.0095867Z verified examples/hdl_fixed_golden_vectors.json: 8 steps, fixed-point error <= 0.00390625",
+        "2026-12-03T11:11:40.0920200Z verified HDL parity for 8 retained steps; exact fixed-point match and <= 0.00390625 vs float reference"
+      ],
+      "exact_head_assertion_passed": true,
+      "job_id": 144208108209,
+      "log_sha256": "080c0dccc91393a37b3e5a3e8db4911baa5ae88339030210812b7e475fad01c7",
+      "python": "3.11.18",
+      "retained_fixed_steps": 8,
+      "retained_float_tolerance": 1e-12,
+      "run_url": "https://github.com/THE-BU1LD/EPU/actions/runs/47093450742",
+      "unit_tests_passed": 48
+    },
+    "reviewed_head": "2e5bb653fae5369f6172ad9e524beed5819585d5",
+    "reviewed_tree": "240d4fd5f436ff02259c94ec8642cabe0ac4ae53",
+    "scope": "Recovery of completed hosted engineering evidence. No rerun, study execution, raw-evidence replay, manuscript rebuild, or scientific efficacy claim in this integration review."
+  },
   "independent_review": {
     "actual_pipeline_recheck": "Passed with original unchanged reviewed PDF and visual attestation.",
     "correction": "Exact declared input set and current hashes now enforced by both entrypoints.",
@@ -25,13 +81,25 @@
     "regression_result": "16 tests pass; six per-input mutations and missing/extra sets rejected before verification rewrite or release output.",
     "reviewer": "ChatGPT /root"
   },
-  "integration_status": "DRAFT_STACKED_REPAIR; no merge",
+  "integration": {
+    "main_after_integration": "d4ec3647a203b6c7dc38df80381c908b8db43269",
+    "main_unchanged": true,
+    "merge_commit": "8a3536e449512a2d0600122f3a63b401b0a1b7f1",
+    "merge_tree": "240d4fd5f436ff02259c94ec8642cabe0ac4ae53",
+    "merge_tree_equals_reviewed_tree": true,
+    "pr13_state_after_integration": "OPEN_UNMERGED",
+    "pull_request": 14,
+    "receipt_followup_scope": "This follow-up adds hosted/integration metadata only; implementation, tests, workflow, manuscript and retained result bytes unchanged.",
+    "target_branch": "codex/query-anchor-v5-negative-result-20261020",
+    "url": "https://github.com/THE-BU1LD/EPU/pull/14"
+  },
+  "integration_status": "MERGED_INTO_PR13_REVIEW_BRANCH; main and external release held",
   "kind": "ENGINEERING_RELEASE_INTEGRITY",
   "limitations": [
     "The current gate covers the declared PDF, source files and generated assets, not independent re-audit of every raw evidence archive member.",
     "Visual review is AI-assisted layout inspection, not author approval or an independent scientific reproduction.",
     "Generated reviewer package is local; existing dated repository receipts/archive bytes remain historical.",
-    "PR13 integration, author/release approval and independent GPU reproduction remain open."
+    "PR14 engineering repair is integrated into the PR13 review branch. PR13 integration into main, author/release approval and independent GPU reproduction remain open."
   ],
   "local_release_manifest": {
     "artifacts": {

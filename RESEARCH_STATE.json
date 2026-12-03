@@ -91,7 +91,7 @@
     "The PR10 floating-distance assertion rounded 2**64-1 to 2**64 and conflicted with the exact Integral contract from PR12."
   ],
   "pending": [
-    "Hosted exact-source Icarus parity and normal integration review for this combined source.",
+    "PR13 manuscript-bearing candidate integration into main remains held for author review; PR14 release-tooling repair is integrated into its review branch.",
     "Any hardware performance study still requires hardware, synthesis setup, a measurement protocol, explicit compute budget and valid comparisons."
   ],
   "validation": {
@@ -181,6 +181,16 @@
         "record": "research/RELEASE_INTEGRITY_20261203.json",
         "protected_outcomes": false,
         "scientific_runs": 0
+      },
+      {
+        "date": "2026-12-03",
+        "event": "Recovered successful current-source hosted checks, independently reviewed all ten release-repair files and all 166 blob identities, and merged PR14 into the existing PR13 review branch. Merge tree equals reviewed/tested tree. Main and scientific release remain held.",
+        "record": "research/RELEASE_INTEGRITY_20261203.json",
+        "previous_pending": "Hosted exact-source Icarus parity and normal integration review for this combined source.",
+        "reviewed_head": "2e5bb653fae5369f6172ad9e524beed5819585d5",
+        "integration_commit": "8a3536e449512a2d0600122f3a63b401b0a1b7f1",
+        "protected_outcomes": false,
+        "scientific_runs": 0
       }
     ]
   },
@@ -194,8 +204,11 @@
     "record": "research/RELEASE_INTEGRITY_20261203.json",
     "scope": "V5 paper verification/packaging engineering; prior hardware state and retained scientific outcomes preserved.",
     "source_parent": "243762416b83892d43e308f82237c1b77b345423",
-    "status": "DRAFT_STACKED_REPAIR_WITH_LOCAL_BUILD_REVIEW",
+    "status": "INTEGRATED_INTO_PR13_REVIEW_BRANCH; main/release held",
     "local_build_pdf_sha256": "0759be1e23989cf74195b9d59a058dd8b161d6ff262a51a3abe28c72ddd79927",
-    "release_approved": false
+    "release_approved": false,
+    "reviewed_head": "2e5bb653fae5369f6172ad9e524beed5819585d5",
+    "integration_commit": "8a3536e449512a2d0600122f3a63b401b0a1b7f1",
+    "hosted_checks": "48 reference tests and actual eight-step Icarus parity; 3 V5 tests and 16 release-integrity tests. Exact checkout/tree identities in the record."
   }
 }
