@@ -1,7 +1,7 @@
 {
   "schema_version": "canonical-research-state-v1",
   "repository": "THE-BU1LD/EPU",
-  "updated_utc_date": "2026-10-17",
+  "updated_utc_date": "2026-12-03",
   "base_commit": "37ed57d75b1d0ac24f169c9444514ecee39b31f5",
   "canonical_read_order": [
     "AGENTS.md",
@@ -14,7 +14,9 @@
     "docs/INTEGRATED_REFERENCE_20261010.md",
     "research/ENGINEERING_NUMERICAL_INTEGRITY_20261010.json",
     "research/INTEGRATED_SCALAR_REFERENCE_20261010.json",
-    "docs/SCALAR_REFERENCE_INTEGRATION_20261017.md"
+    "docs/SCALAR_REFERENCE_INTEGRATION_20261017.md",
+    "docs/RELEASE_INTEGRITY_20261203.md",
+    "research/RELEASE_INTEGRITY_20261203.json"
   ],
   "research_question": "Does the retained HDL update reproduce the frozen fixed-point reference for the declared golden trajectory?",
   "current_hypothesis": "The retained eight-step arithmetic parity claim is limited to the frozen configuration; no hardware performance hypothesis is tested here.",
@@ -165,6 +167,13 @@
           "receipt": "docs/verification/reference-integration-20261010/receipt-final.json",
           "local_hdl_simulator": "UNAVAILABLE; hosted CI retains actual Icarus parity verification."
         }
+      },
+      {
+        "date": "2026-12-03",
+        "event": "Applied previously reviewed release-integrity correction, added synthetic packaging success coverage and CI, repaired figure readability, rebuilt and visually reviewed all 12 pages in an isolated copy, and verified local package hashes. Retained study records and manuscript prose unchanged. No external release or author approval.",
+        "record": "research/RELEASE_INTEGRITY_20261203.json",
+        "protected_outcomes": false,
+        "scientific_runs": 0
       }
     ]
   },
@@ -172,5 +181,14 @@
   "integration_parents": [
     "4049ad669dda8a3af973bbe9d464b4cf0ff5b18a",
     "ce2dffe8cec5a6d5d84092114fbf36c1dfe2a917"
-  ]
+  ],
+  "release_integrity_maintenance": {
+    "date": "2026-12-03",
+    "record": "research/RELEASE_INTEGRITY_20261203.json",
+    "scope": "V5 paper verification/packaging engineering; prior hardware state and retained scientific outcomes preserved.",
+    "source_parent": "243762416b83892d43e308f82237c1b77b345423",
+    "status": "DRAFT_STACKED_REPAIR_WITH_LOCAL_BUILD_REVIEW",
+    "local_build_pdf_sha256": "0759be1e23989cf74195b9d59a058dd8b161d6ff262a51a3abe28c72ddd79927",
+    "release_approved": false
+  }
 }

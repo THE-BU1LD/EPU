@@ -1,0 +1,87 @@
+{
+  "boundaries": {
+    "author_approval": false,
+    "external_release": false,
+    "independent_gpu_reproduction": false,
+    "manuscript_prose_changed": false,
+    "retained_artifacts_rewritten": false,
+    "retained_protocols_changed": false,
+    "scientific_result_changed": false,
+    "scientific_runs": 0
+  },
+  "corrections": [
+    "Record no automated visual review; admit only an explicit exact-PDF visual attestation.",
+    "Check complete declared source and generated-asset hash sets before creating release outputs.",
+    "Correct C1 archive-relative path and document source-to-archive mapping.",
+    "Increase generated figure labels to 7.83 pt at final manuscript scale.",
+    "Run focused release-integrity regressions in the V5 CI workflow."
+  ],
+  "date": "2026-12-03",
+  "integration_status": "DRAFT_STACKED_REPAIR; no merge",
+  "kind": "ENGINEERING_RELEASE_INTEGRITY",
+  "limitations": [
+    "The current gate covers the declared PDF, source files and generated assets, not independent re-audit of every raw evidence archive member.",
+    "Visual review is AI-assisted layout inspection, not author approval or an independent scientific reproduction.",
+    "Generated reviewer package is local; existing dated repository receipts/archive bytes remain historical.",
+    "PR13 integration, author/release approval and independent GPU reproduction remain open."
+  ],
+  "local_release_manifest": {
+    "artifacts": {
+      "output/arxiv/epu-query-anchoring-v5-arxiv-source.tar.gz": {
+        "bytes": 17229,
+        "sha256": "a379841aa5c60594b1d3fda8c7a68b4ce963d02127ba4f33e9bebd29c94a8b62"
+      },
+      "output/evidence/epu-v5-full-evidence.tar.gz": {
+        "bytes": 12736847,
+        "sha256": "a4741d9f47e2182dc2c43d6a6e34ad32b9ba54af478ef6facab9b4257f1aee6f"
+      },
+      "output/pdf/EPU_Query_Anchoring_V5_2026-10-20.pdf": {
+        "bytes": 84111,
+        "sha256": "0759be1e23989cf74195b9d59a058dd8b161d6ff262a51a3abe28c72ddd79927"
+      }
+    },
+    "paper_verification_sha256": "595ce382848b793dc9cc71a64782f462948b86af162a0c3042bd327be1057f9e",
+    "real_data_status": "E6_EXPLORATORY_AND_E7_WRITER_INDEPENDENT_VERIFIED",
+    "scientific_disposition": "NEGATIVE_CLASSIFICATION_UTILITY_WITH_POSITIVE_DISPLACEMENT_EFFECT",
+    "status": "PASS_RELEASE_PACKAGING"
+  },
+  "observations": [
+    "Automated verifier fabricated a dated visual-review PASS without inspecting rendered pages.",
+    "Packager accepted a PASS string without checking current PDF/source/asset identities.",
+    "Claim C1 named a test path absent from the generated evidence archive.",
+    "Visual inspection found figure labels smaller than 4 pt after manuscript scaling."
+  ],
+  "related_pull_request": 13,
+  "repository": "THE-BU1LD/EPU",
+  "schema_version": 1,
+  "source_hashes": {
+    "build_assets.py": "1818252c9ea7080a69ed5f3a78822b38dc2eb00a2405f568b5a9b9cb3a888591",
+    "package_release.py": "82f6c16754b50a107a895a8febd64203c358c1645c05d21200e321022f0c0b29",
+    "test_release_integrity.py": "25beb7fc1294268f10e6b94c952fb039ad9112d5563fb395124c8bcd40593aeb",
+    "verify_paper.py": "a2dbeb85d083322b6d3696b72608d53ae3e68b8f71a8c9b0f045582e7b4ff500"
+  },
+  "source_parent": "243762416b83892d43e308f82237c1b77b345423",
+  "target_branch": "codex/query-anchor-v5-negative-result-20261020",
+  "validation": {
+    "actual_asset_build": "passed in isolated copy",
+    "ast_checks": "4 changed Python files passed",
+    "commands": [
+      "python3 -B -m unittest discover -s paper -p test_release_integrity.py -v",
+      "python3 -B -m unittest discover -s epu_research_system/tests -p test_v5.py -v"
+    ],
+    "cwd": "research/query_anchor_v5",
+    "existing_v5_tests": 3,
+    "local_packaging": "PASS_RELEASE_PACKAGING; all three artifact hashes and sizes checked; C1 test member confirmed",
+    "release_integrity_tests": 13,
+    "source_input_hashes_unchanged": true,
+    "tectonic_build": "12 pages, no warnings",
+    "visual_review": {
+      "pages": 12,
+      "pdf_sha256": "0759be1e23989cf74195b9d59a058dd8b161d6ff262a51a3abe28c72ddd79927",
+      "receipt_sha256": "7431313675f906c513c3d4e5645b68607dc45055a8030474fee23603aa85d6a7",
+      "reviewer": "ChatGPT /root/epu_execution (AI-assisted visual inspection)",
+      "status": "PASS_VISUAL_REVIEW"
+    },
+    "whitespace": "git diff --check passed"
+  }
+}

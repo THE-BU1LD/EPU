@@ -1,0 +1,56 @@
+# Paper release integrity: 3 December 2026
+
+## Problem and correction
+
+PR #13 at `243762416b83892d43e308f82237c1b77b345423` contains the V5 paper
+tooling. Its verifier always wrote a dated rendered-page PASS despite performing
+only automated PDF checks. Its packager trusted the verification status without
+checking whether the PDF, declared sources, or generated assets had since changed.
+
+The verifier now records that visual review was not performed unless supplied
+with an explicit reviewer, review time, and attestation for the exact PDF hash.
+The packager checks current PDF, complete declared source, and complete generated
+asset identities before creating output. Old unbound visual PASS strings fail
+this gate. The claim matrix's C1 test path now matches its evidence archive member.
+
+## Validation
+
+From `research/query_anchor_v5`:
+
+```sh
+python3 -B -m unittest discover -s paper -p test_release_integrity.py -v
+python3 -B -m unittest discover -s epu_research_system/tests -p test_v5.py -v
+```
+
+All **13 release-integrity tests** and **3 existing V5 tests** passed. Coverage
+includes missing/mismatched visual attestations, changed PDF/source/assets,
+incomplete hash sets, rejection before output creation, and a successful complete
+synthetic package with checked archive contents and manifest hashes. The V5 CI
+workflow now runs the new suite with `pypdf==6.21.4`. AST and whitespace checks pass.
+
+The actual asset builder and Tectonic compilation also passed in an isolated
+working copy using the retained source inputs. All 12 rendered pages were
+inspected. The plot's original labels shrank below 4 pt in the manuscript; its
+generator now uses fonts that render at 7.83 pt. The final figure was re-inspected,
+and the other 11 rendered pages were pixel-identical to the inspected versions.
+No clipping, overlaps, or missing glyphs were found. The exact-PDF attestation
+identifies the reviewer as an AI assistant and records the scope as visual layout.
+
+The new verifier and packager accepted this locally reviewed PDF. All three
+output hashes/sizes and the C1 archive path were checked. The local PDF hash is
+`0759be1e23989cf74195b9d59a058dd8b161d6ff262a51a3abe28c72ddd79927`.
+The source hashes, artifact hashes and detailed scope are recorded in
+`research/RELEASE_INTEGRITY_20261203.json`.
+
+## Boundaries
+
+This is a stacked code repair targeting the existing PR #13 branch. The dated
+repository artifact receipts and archives remain historical; the reviewer build
+was generated separately and is not a new public release. No study, raw record,
+frozen protocol, manuscript prose, or scientific outcome was changed. No GPU
+campaign, independent scientific reproduction, author approval or submission
+occurred. PR #13 integration and its scientific release decisions remain open.
+
+The gate validates the declared paper boundary. It does not independently
+re-audit every raw evidence archive member. Future rebuilds require their own
+matching visual attestation; this review does not automatically approve them.
