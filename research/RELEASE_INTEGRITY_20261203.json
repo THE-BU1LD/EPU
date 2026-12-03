@@ -1,0 +1,165 @@
+{
+  "boundaries": {
+    "author_approval": false,
+    "external_release": false,
+    "independent_gpu_reproduction": false,
+    "manuscript_prose_changed": false,
+    "retained_artifacts_rewritten": false,
+    "retained_protocols_changed": false,
+    "scientific_result_changed": false,
+    "scientific_runs": 0
+  },
+  "corrections": [
+    "Record no automated visual review; admit only an explicit exact-PDF visual attestation.",
+    "Check complete declared source and generated-asset hash sets before creating release outputs.",
+    "Correct C1 archive-relative path and document source-to-archive mapping.",
+    "Increase generated figure labels to 7.83 pt at final manuscript scale.",
+    "Run focused release-integrity regressions in the V5 CI workflow.",
+    "Require exact six declared input keys and current input hashes in both verifier and packager using a shared stdlib-only validator."
+  ],
+  "date": "2026-12-03",
+  "final_engineering_review": {
+    "all_local_remote_blob_matches": 166,
+    "deleted_files": 0,
+    "finding": "No blocking defect within declared PDF, source, generated-asset and six-input verification scope. Source review and existing hosted regressions support the bounded engineering integration.",
+    "kind": "independent agent source review; not human scientific peer review",
+    "remaining_boundaries": "Raw evidence archive re-audit, independent scientific reproduction, manuscript approval, main integration and external submission remain separate.",
+    "reviewed_changed_paths": 10,
+    "reviewed_head": "2e5bb653fae5369f6172ad9e524beed5819585d5",
+    "reviewer": "ChatGPT /root/research_fixes",
+    "submitted_reviews_and_threads": "None at final pre-merge check",
+    "unchanged_prior_files": 156
+  },
+  "hosted_verification": {
+    "query_anchor_v5": {
+      "checkout": "f1f8c1fb7afbdd5c2a53ee8afdc272012a2cd30b",
+      "checkout_kind": "GitHub synthetic merge of reviewed head into unchanged PR14 base",
+      "checkout_tree": "240d4fd5f436ff02259c94ec8642cabe0ac4ae53",
+      "conclusion": "success",
+      "evidence_lines": [
+        "2026-12-03T11:11:18.9740756Z HEAD is now at f1f8c1f Merge 2e5bb653fae5369f6172ad9e524beed5819585d5 into 243762416b83892d43e308f82237c1b77b345423",
+        "2026-12-03T11:11:21.2662584Z Ran 3 tests in 1.774s",
+        "2026-12-03T11:11:24.0703178Z Ran 16 tests in 0.068s"
+      ],
+      "existing_v5_tests_passed": 3,
+      "job_id": 144208107918,
+      "log_sha256": "83608f5af520055fccd5d455c74d70072a6429b0c6211e1004a2a91a2ffa3cc0",
+      "nonblocking_workflow_warning": "Existing checkout@v4/setup-python@v5 Node 20 actions run on Node 24; both workflow stages completed successfully.",
+      "python": "3.12.16",
+      "release_integrity_tests_passed": 16,
+      "run_url": "https://github.com/THE-BU1LD/EPU/actions/runs/47093450720",
+      "tree_equals_reviewed_head": true
+    },
+    "recorded_utc_date": "2026-12-03",
+    "reference_smoke": {
+      "actual_icarus_parity": "exact fixed-point match; float error <= 1/256 on the retained eight steps",
+      "checkout": "2e5bb653fae5369f6172ad9e524beed5819585d5",
+      "conclusion": "success",
+      "evidence_lines": [
+        "2026-12-03T11:11:26.7433360Z Ran 48 tests in 0.079s",
+        "2026-12-03T11:11:26.8810420Z verified examples/python_golden_vectors.json against current Python reference (atol=1e-12)",
+        "2026-12-03T11:11:40.0095867Z verified examples/hdl_fixed_golden_vectors.json: 8 steps, fixed-point error <= 0.00390625",
+        "2026-12-03T11:11:40.0920200Z verified HDL parity for 8 retained steps; exact fixed-point match and <= 0.00390625 vs float reference"
+      ],
+      "exact_head_assertion_passed": true,
+      "job_id": 144208108209,
+      "log_sha256": "080c0dccc91393a37b3e5a3e8db4911baa5ae88339030210812b7e475fad01c7",
+      "python": "3.11.18",
+      "retained_fixed_steps": 8,
+      "retained_float_tolerance": 1e-12,
+      "run_url": "https://github.com/THE-BU1LD/EPU/actions/runs/47093450742",
+      "unit_tests_passed": 48
+    },
+    "reviewed_head": "2e5bb653fae5369f6172ad9e524beed5819585d5",
+    "reviewed_tree": "240d4fd5f436ff02259c94ec8642cabe0ac4ae53",
+    "scope": "Recovery of completed hosted engineering evidence. No rerun, study execution, raw-evidence replay, manuscript rebuild, or scientific efficacy claim in this integration review."
+  },
+  "independent_review": {
+    "actual_pipeline_recheck": "Passed with original unchanged reviewed PDF and visual attestation.",
+    "correction": "Exact declared input set and current hashes now enforced by both entrypoints.",
+    "finding": "First repair checked builder outputs but omitted its six declared inputs; stale E6 receipt reproduced with a one-byte newline edit.",
+    "regression_result": "16 tests pass; six per-input mutations and missing/extra sets rejected before verification rewrite or release output.",
+    "reviewer": "ChatGPT /root"
+  },
+  "integration": {
+    "main_after_integration": "d4ec3647a203b6c7dc38df80381c908b8db43269",
+    "main_unchanged": true,
+    "merge_commit": "8a3536e449512a2d0600122f3a63b401b0a1b7f1",
+    "merge_tree": "240d4fd5f436ff02259c94ec8642cabe0ac4ae53",
+    "merge_tree_equals_reviewed_tree": true,
+    "pr13_state_after_integration": "OPEN_UNMERGED",
+    "pull_request": 14,
+    "receipt_followup_scope": "This follow-up adds hosted/integration metadata only; implementation, tests, workflow, manuscript and retained result bytes unchanged.",
+    "target_branch": "codex/query-anchor-v5-negative-result-20261020",
+    "url": "https://github.com/THE-BU1LD/EPU/pull/14"
+  },
+  "integration_status": "MERGED_INTO_PR13_REVIEW_BRANCH; main and external release held",
+  "kind": "ENGINEERING_RELEASE_INTEGRITY",
+  "limitations": [
+    "The current gate covers the declared PDF, source files and generated assets, not independent re-audit of every raw evidence archive member.",
+    "Visual review is AI-assisted layout inspection, not author approval or an independent scientific reproduction.",
+    "Generated reviewer package is local; existing dated repository receipts/archive bytes remain historical.",
+    "PR14 engineering repair is integrated into the PR13 review branch. PR13 integration into main, author/release approval and independent GPU reproduction remain open."
+  ],
+  "local_release_manifest": {
+    "artifacts": {
+      "output/arxiv/epu-query-anchoring-v5-arxiv-source.tar.gz": {
+        "bytes": 17325,
+        "sha256": "2b782954968a71b2e66591b15f354a0952a312fb8a3b95d56722e48d137443dc"
+      },
+      "output/evidence/epu-v5-full-evidence.tar.gz": {
+        "bytes": 12736847,
+        "sha256": "cfe5fe4881cd1571f2a53a3e67ea2b5a5418f11ed5323df5d6431cd98b571f9e"
+      },
+      "output/pdf/EPU_Query_Anchoring_V5_2026-10-20.pdf": {
+        "bytes": 84111,
+        "sha256": "0759be1e23989cf74195b9d59a058dd8b161d6ff262a51a3abe28c72ddd79927"
+      }
+    },
+    "paper_verification_sha256": "595ce382848b793dc9cc71a64782f462948b86af162a0c3042bd327be1057f9e",
+    "real_data_status": "E6_EXPLORATORY_AND_E7_WRITER_INDEPENDENT_VERIFIED",
+    "scientific_disposition": "NEGATIVE_CLASSIFICATION_UTILITY_WITH_POSITIVE_DISPLACEMENT_EFFECT",
+    "status": "PASS_RELEASE_PACKAGING"
+  },
+  "observations": [
+    "Automated verifier fabricated a dated visual-review PASS without inspecting rendered pages.",
+    "Packager accepted a PASS string without checking current PDF/source/asset identities.",
+    "Claim C1 named a test path absent from the generated evidence archive.",
+    "Visual inspection found figure labels smaller than 4 pt after manuscript scaling.",
+    "Independent review appended a newline to the E6 retained verification receipt and still obtained PASS_RELEASE_PACKAGING under the first repair."
+  ],
+  "related_pull_request": 13,
+  "repository": "THE-BU1LD/EPU",
+  "schema_version": 1,
+  "source_hashes": {
+    "build_assets.py": "1818252c9ea7080a69ed5f3a78822b38dc2eb00a2405f568b5a9b9cb3a888591",
+    "build_integrity.py": "5f9bb4442b33bfd71a9eaaac161b33e673e2b0c5c5a190e9749deb75a72580bd",
+    "package_release.py": "8939acaa77f60f854e234859d485bb2499f3217f88f296c8af98398edf38e060",
+    "test_release_integrity.py": "25a0a6632ceaf0ec1e9608e5e071cee49baf3bcb4ea1c3fca56ecba59572011c",
+    "verify_paper.py": "ac6504e5252faaa8d561209e2672518decbcaa995dca962fa4e41597c2429a62"
+  },
+  "source_parent": "243762416b83892d43e308f82237c1b77b345423",
+  "target_branch": "codex/query-anchor-v5-negative-result-20261020",
+  "validation": {
+    "actual_asset_build": "passed in isolated copy",
+    "ast_checks": "5 changed/new Python files passed",
+    "commands": [
+      "python3 -B -m unittest discover -s paper -p test_release_integrity.py -v",
+      "python3 -B -m unittest discover -s epu_research_system/tests -p test_v5.py -v"
+    ],
+    "cwd": "research/query_anchor_v5",
+    "existing_v5_tests": 3,
+    "local_packaging": "PASS_RELEASE_PACKAGING; all three artifact hashes and sizes checked; C1 test member confirmed",
+    "release_integrity_tests": 16,
+    "source_input_hashes_unchanged": true,
+    "tectonic_build": "12 pages, no warnings",
+    "visual_review": {
+      "pages": 12,
+      "pdf_sha256": "0759be1e23989cf74195b9d59a058dd8b161d6ff262a51a3abe28c72ddd79927",
+      "receipt_sha256": "7431313675f906c513c3d4e5645b68607dc45055a8030474fee23603aa85d6a7",
+      "reviewer": "ChatGPT /root/epu_execution (AI-assisted visual inspection)",
+      "status": "PASS_VISUAL_REVIEW"
+    },
+    "whitespace": "git diff --check passed"
+  }
+}
